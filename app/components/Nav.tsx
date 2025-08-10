@@ -89,6 +89,15 @@ export const Nav = ({ onSelectView, selectedView }: NavProps) => {
           </ActionButton>
         </ButtonGroup>
       </Section>
+
+      <Section title="Portfolio" className="mt-8">
+        <ActionButton
+          isSelected={selectedView === 'coins'}
+          onClick={() => onSelectView('coins')}
+        >
+          All Coins
+        </ActionButton>
+      </Section>
     </div>
   )
 }

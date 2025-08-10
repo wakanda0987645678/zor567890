@@ -1,6 +1,7 @@
 'use client'
 
 import { Buy } from '@/app/components/Buy'
+import { Coins } from '@/app/components/Coins'
 import { Create } from '@/app/components/Create'
 import { Mint } from '@/app/components/Mint'
 import { Nav } from '@/app/components/Nav'
@@ -20,6 +21,8 @@ export default function Home() {
         return <Buy />
       case 'sell':
         return <Sell />
+      case 'coins':
+        return <Coins />
       default:
         return null
     }
