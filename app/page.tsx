@@ -11,6 +11,7 @@ import { Header } from '@/app/components/Header'
 import { useNavigation } from './components/ClientLayout'
 import Image from 'next/image'
 import { usePrivy } from '@privy-io/react-auth'
+import { useState, useEffect } from 'react'
 
 export default function Home() {
   const { selectedView, setSelectedView } = useNavigation()
@@ -76,32 +77,45 @@ const SidebarItem = ({ icon, label, active = false, onClick }: {
 )
 
 const ZoraFeed = () => {
-  const mockNFTs = [
-    {
-      id: 1,
-      creator: 'cryptochef76',
-      image: '/zorb.svg',
-      title: 'Chef Character',
-      price: '0.05 ETH',
-      likes: 12,
-      comments: 3,
-      buyers: ['NBS', '21 others']
-    },
-    {
-      id: 2,
-      creator: 'lovemollyfever',
-      image: '/zorb.svg',
-      title: 'Abstract Art',
-      price: '0.08 ETH',
-      likes: 28,
-      comments: 7,
-      buyers: ['Alice', '15 others']
-    }
-  ]
+  const [feedPosts, setFeedPosts] = useState([])
+
+  useEffect(() => {
+    // Load user-created posts from localStorage
+    const userPosts = typeof window !== 'undefined' ? JSON.parse(localStorage.getItem('feedPosts') || '[]') : []
+    
+    const mockNFTs = [
+      {
+        id: 1,
+        creator: 'cryptochef76',
+        image: '/zorb.svg',
+        title: 'Chef Character',
+        price: '0.05 ETH',
+        likes: 12,
+        comments: 3,
+        buyers: ['NBS', '21 others'],
+        isUserCreated: false
+      },
+      {
+        id: 2,
+        creator: 'lovemollyfever',
+        image: '/zorb.svg',
+        title: 'Abstract Art',
+        price: '0.08 ETH',
+        likes: 28,
+        comments: 7,
+        buyers: ['Alice', '15 others'],
+        isUserCreated: false
+      }
+    ]
+
+    // Combine user posts with mock posts, user posts first
+    const allPosts = [...userPosts, ...mockNFTs]
+    setFeedPosts(allPosts)
+  }, [])
 
   return (
     <div className="space-y-6 p-6">
-      {mockNFTs.map((nft) => (
+      {feedPosts.map((nft) => (
         <NFTCard key={nft.id} nft={nft} />
       ))}
     </div>
@@ -115,6 +129,9 @@ const NFTCard = ({ nft }: { nft: any }) => (
       <div className="flex items-center gap-3">
         <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full"></div>
         <span className="font-medium">{nft.creator}</span>
+        {nft.isUserCreated && (
+          <span className="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">New</span>
+        )}
       </div>
       <button className="text-gray-400 hover:text-gray-600">
         <span>•••</span>
@@ -133,23 +150,44 @@ const NFTCard = ({ nft }: { nft: any }) => (
 
     {/* Footer */}
     <div className="p-4 space-y-3">
+      {/* Title and Description for user posts */}
+      {nft.isUserCreated && (
+        <div className="space-y-1">
+          <h3 className="font-semibold text-gray-900">{nft.title}</h3>
+          {nft.description && (
+            <p className="text-sm text-gray-600">{nft.description}</p>
+          )}
+        </div>
+      )}
+
       {/* Actions */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-4">
           <button className="flex items-center gap-2 text-gray-600 hover:text-red-500">
             <span>♥</span>
-            <span>{nft.likes}</span>
+            <span>{nft.likes || 0}</span>
           </button>
           <button className="flex items-center gap-2 text-gray-600 hover:text-blue-500">
             <span>💬</span>
-            <span>{nft.comments}</span>
+            <span>{nft.comments || 0}</span>
           </button>
-          <button className="text-gray-600 hover:text-gray-800">
-            <span>↗</span>
-          </button>
+          {nft.explorerLink ? (
+            <a 
+              href={nft.explorerLink} 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-gray-600 hover:text-gray-800"
+            >
+              <span>↗</span>
+            </a>
+          ) : (
+            <button className="text-gray-600 hover:text-gray-800">
+              <span>↗</span>
+            </button>
+          )}
         </div>
         <button className="bg-green-500 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-green-600">
-          Buy
+          {nft.isUserCreated ? 'Mint' : 'Buy'}
         </button>
       </div>
 
@@ -159,10 +197,12 @@ const NFTCard = ({ nft }: { nft: any }) => (
       </div>
 
       {/* Buyers */}
-      <div className="flex items-center gap-2 text-sm text-gray-600">
-        <span className="w-2 h-2 bg-green-500 rounded-full"></span>
-        <span>Bought by <strong>{nft.buyers[0]}</strong> and <strong>{nft.buyers[1]}</strong></span>
-      </div>
+      {nft.buyers && nft.buyers.length > 0 && (
+        <div className="flex items-center gap-2 text-sm text-gray-600">
+          <span className="w-2 h-2 bg-green-500 rounded-full"></span>
+          <span>Bought by <strong>{nft.buyers[0]}</strong> and <strong>{nft.buyers[1]}</strong></span>
+        </div>
+      )}
 
       {/* Creator */}
       <div className="text-sm text-gray-600">

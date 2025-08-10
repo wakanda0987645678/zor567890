@@ -118,7 +118,7 @@ export function Create() {
 
       const explorerLink = `https://sepolia.basescan.org/tx/${receipt.transactionHash}`
       setSuccess({ explorerLink })
-      // Save coin info to localStorage
+      // Save coin info to localStorage for coins list
       if (typeof window !== 'undefined') {
         const coins = JSON.parse(localStorage.getItem('createdCoins') || '[]')
         coins.push({
@@ -127,6 +127,24 @@ export function Create() {
           explorerLink,
         })
         localStorage.setItem('createdCoins', JSON.stringify(coins))
+        
+        // Save to feed posts for homepage display
+        const feedPosts = JSON.parse(localStorage.getItem('feedPosts') || '[]')
+        feedPosts.unshift({
+          id: receipt.transactionHash,
+          creator: address?.slice(0, 6) + '...' + address?.slice(-4),
+          image: imageUrl,
+          title: data.title,
+          description: data.description,
+          price: '0.00 ETH',
+          likes: 0,
+          comments: 0,
+          buyers: [],
+          createdAt: new Date().toISOString(),
+          isUserCreated: true,
+          explorerLink
+        })
+        localStorage.setItem('feedPosts', JSON.stringify(feedPosts))
       }
     } catch (error) {
       console.error('Error creating post:', error)
