@@ -67,29 +67,6 @@ export const Nav = ({ onSelectView, selectedView }: NavProps) => {
         </ActionButton>
       </Section>
 
-      <Section title="Collector Client" className="mt-8">
-        <ButtonGroup>
-          <ActionButton
-            isSelected={selectedView === 'mint'}
-            onClick={() => onSelectView('mint')}
-          >
-            Mint
-          </ActionButton>
-          <ActionButton
-            isSelected={selectedView === 'buy'}
-            onClick={() => onSelectView('buy')}
-          >
-            Buy on Secondary
-          </ActionButton>
-          <ActionButton
-            isSelected={selectedView === 'sell'}
-            onClick={() => onSelectView('sell')}
-          >
-            Sell on Secondary
-          </ActionButton>
-        </ButtonGroup>
-      </Section>
-
       <Section title="Portfolio" className="mt-8">
         <ActionButton
           isSelected={selectedView === 'coins'}

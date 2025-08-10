@@ -6,10 +6,10 @@ import { Create } from '@/app/components/Create'
 import { Mint } from '@/app/components/Mint'
 import { Nav } from '@/app/components/Nav'
 import { Sell } from '@/app/components/Sell'
-import { useState } from 'react'
+import { useNavigation } from './layout'
 
 export default function Home() {
-  const [selectedView, setSelectedView] = useState<string>('')
+  const { selectedView, setSelectedView } = useNavigation()
 
   const renderContent = () => {
     switch (selectedView) {
