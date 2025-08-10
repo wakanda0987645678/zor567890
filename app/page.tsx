@@ -39,27 +39,16 @@ export default function Home() {
     <div className="min-h-screen bg-gray-50">
       <Header onSelectView={setSelectedView} selectedView={selectedView} />
       
-      <div className="flex max-w-screen-2xl mx-auto pt-24">
-        {/* Left Sidebar */}
-        <aside className="hidden lg:flex w-64 flex-col fixed h-screen">
-          <div className="p-6 space-y-2">
-            <SidebarItem icon="🏠" label="Home" active={selectedView === 'home'} onClick={() => setSelectedView('home')} />
-            <SidebarItem icon="🔍" label="Search" onClick={() => {}} />
-            <SidebarItem icon="➕" label="Create" onClick={() => setSelectedView('create')} />
-            <SidebarItem icon="🔔" label="Notifications" onClick={() => {}} />
-            <SidebarItem icon="👤" label="Profile" onClick={() => setSelectedView('profile')} />
-          </div>
-        </aside>
-
+      <div className="flex">
         {/* Main Content */}
-        <main className="flex-1 lg:ml-64 lg:mr-80">
+        <main className="flex-1 lg:ml-64 lg:mr-80 pt-20 md:pt-24">
           <div className="max-w-2xl mx-auto">
             {selectedView === 'home' ? <ZoraFeed /> : renderContent()}
           </div>
         </main>
 
         {/* Right Sidebar */}
-        <aside className="hidden lg:flex w-80 flex-col fixed right-0 h-screen">
+        <aside className="hidden lg:flex w-80 flex-col fixed right-0 h-screen pt-24">
           <div className="p-6">
             <SuggestedFollows />
           </div>
