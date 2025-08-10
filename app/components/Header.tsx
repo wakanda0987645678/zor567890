@@ -17,6 +17,26 @@ export const Header = ({ onSelectView, selectedView }: HeaderProps) => {
         <div className="flex items-center gap-8">
           <Image src={'/zorb.svg'} alt={'Zora Zorb Logo'} height={80} width={80} />
           <div className="flex items-center gap-6">
+            <button
+              onClick={() => onSelectView('create')}
+              className={`px-4 py-2 border-2 transition-colors ${
+                selectedView === 'create'
+                  ? 'border-black bg-black text-white'
+                  : 'border-black text-black hover:bg-gray-100'
+              }`}
+            >
+              Create
+            </button>
+            <button
+              onClick={() => onSelectView('coins')}
+              className={`px-4 py-2 border-2 transition-colors ${
+                selectedView === 'coins'
+                  ? 'border-black bg-black text-white'
+                  : 'border-black text-black hover:bg-gray-100'
+              }`}
+            >
+              All Coins
+            </button>
             <span className="text-lg font-medium text-gray-600">Collector Client:</span>
             <button
               onClick={() => onSelectView('mint')}
