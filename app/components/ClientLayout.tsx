@@ -37,7 +37,7 @@ export const useToastContext = () => {
 }
 
 export function ClientLayout({ children }: { children: React.ReactNode }) {
-  const [selectedView, setSelectedView] = useState<string>('')
+  const [selectedView, setSelectedView] = useState<string>('home')
   const { toasts, removeToast, showSuccess, showError, showInfo } = useToast()
 
   return (

@@ -1,16 +1,20 @@
+
 'use client'
 
 import { Buy } from '@/app/components/Buy'
 import { Coins } from '@/app/components/Coins'
 import { Create } from '@/app/components/Create'
 import { Mint } from '@/app/components/Mint'
-import { Nav } from '@/app/components/Nav'
 import { Profile } from '@/app/components/Profile'
 import { Sell } from '@/app/components/Sell'
+import { Header } from '@/app/components/Header'
 import { useNavigation } from './components/ClientLayout'
+import Image from 'next/image'
+import { usePrivy } from '@privy-io/react-auth'
 
 export default function Home() {
   const { selectedView, setSelectedView } = useNavigation()
+  const { authenticated } = usePrivy()
 
   const renderContent = () => {
     switch (selectedView) {
@@ -27,24 +31,191 @@ export default function Home() {
       case 'coins':
         return <Coins />
       default:
-        return <Profile />
+        return <ZoraFeed />
     }
   }
 
   return (
-    <div className="min-h-screen w-full max-w-screen-2xl mx-auto">
-      <div className="grid md:grid-cols-[minmax(300px,500px)_1fr]">
-        <aside className="md:fixed md:w-[500px] pt-20">
-          <div className=" p-4">
-            <Nav onSelectView={setSelectedView} selectedView={selectedView} />
+    <div className="min-h-screen bg-gray-50">
+      <Header onSelectView={setSelectedView} selectedView={selectedView} />
+      
+      <div className="flex max-w-screen-2xl mx-auto pt-24">
+        {/* Left Sidebar */}
+        <aside className="hidden lg:flex w-64 flex-col fixed h-screen">
+          <div className="p-6 space-y-2">
+            <SidebarItem icon="🏠" label="Home" active={selectedView === 'home'} onClick={() => setSelectedView('home')} />
+            <SidebarItem icon="🔍" label="Search" onClick={() => {}} />
+            <SidebarItem icon="➕" label="Create" onClick={() => setSelectedView('create')} />
+            <SidebarItem icon="🔔" label="Notifications" onClick={() => {}} />
+            <SidebarItem icon="👤" label="Profile" onClick={() => setSelectedView('profile')} />
           </div>
         </aside>
 
-        <main className="md:col-start-2 pt-20">
-          <div className="p-6 pt-20">
-            <div className=" p-4 pb-16">{renderContent()}</div>
+        {/* Main Content */}
+        <main className="flex-1 lg:ml-64 lg:mr-80">
+          <div className="max-w-2xl mx-auto">
+            {selectedView === 'home' ? <ZoraFeed /> : renderContent()}
           </div>
         </main>
+
+        {/* Right Sidebar */}
+        <aside className="hidden lg:flex w-80 flex-col fixed right-0 h-screen">
+          <div className="p-6">
+            <SuggestedFollows />
+          </div>
+        </aside>
+      </div>
+    </div>
+  )
+}
+
+const SidebarItem = ({ icon, label, active = false, onClick }: {
+  icon: string
+  label: string
+  active?: boolean
+  onClick: () => void
+}) => (
+  <button
+    onClick={onClick}
+    className={`flex items-center gap-4 w-full p-3 rounded-lg text-left transition-colors ${
+      active ? 'bg-black text-white' : 'hover:bg-gray-100'
+    }`}
+  >
+    <span className="text-xl">{icon}</span>
+    <span className="font-medium">{label}</span>
+  </button>
+)
+
+const ZoraFeed = () => {
+  const mockNFTs = [
+    {
+      id: 1,
+      creator: 'cryptochef76',
+      image: '/zorb.svg',
+      title: 'Chef Character',
+      price: '0.05 ETH',
+      likes: 12,
+      comments: 3,
+      buyers: ['NBS', '21 others']
+    },
+    {
+      id: 2,
+      creator: 'lovemollyfever',
+      image: '/zorb.svg',
+      title: 'Abstract Art',
+      price: '0.08 ETH',
+      likes: 28,
+      comments: 7,
+      buyers: ['Alice', '15 others']
+    }
+  ]
+
+  return (
+    <div className="space-y-6 p-6">
+      {mockNFTs.map((nft) => (
+        <NFTCard key={nft.id} nft={nft} />
+      ))}
+    </div>
+  )
+}
+
+const NFTCard = ({ nft }: { nft: any }) => (
+  <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+    {/* Header */}
+    <div className="flex items-center justify-between p-4">
+      <div className="flex items-center gap-3">
+        <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full"></div>
+        <span className="font-medium">{nft.creator}</span>
+      </div>
+      <button className="text-gray-400 hover:text-gray-600">
+        <span>•••</span>
+      </button>
+    </div>
+
+    {/* Image */}
+    <div className="aspect-square bg-gradient-to-br from-cyan-400 to-teal-400 relative">
+      <Image 
+        src={nft.image} 
+        alt={nft.title}
+        fill
+        className="object-cover"
+      />
+    </div>
+
+    {/* Footer */}
+    <div className="p-4 space-y-3">
+      {/* Actions */}
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-4">
+          <button className="flex items-center gap-2 text-gray-600 hover:text-red-500">
+            <span>♥</span>
+            <span>{nft.likes}</span>
+          </button>
+          <button className="flex items-center gap-2 text-gray-600 hover:text-blue-500">
+            <span>💬</span>
+            <span>{nft.comments}</span>
+          </button>
+          <button className="text-gray-600 hover:text-gray-800">
+            <span>↗</span>
+          </button>
+        </div>
+        <button className="bg-green-500 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-green-600">
+          Buy
+        </button>
+      </div>
+
+      {/* Price */}
+      <div className="flex items-center gap-2">
+        <span className="text-green-600 font-medium">▲ {nft.price}</span>
+      </div>
+
+      {/* Buyers */}
+      <div className="flex items-center gap-2 text-sm text-gray-600">
+        <span className="w-2 h-2 bg-green-500 rounded-full"></span>
+        <span>Bought by <strong>{nft.buyers[0]}</strong> and <strong>{nft.buyers[1]}</strong></span>
+      </div>
+
+      {/* Creator */}
+      <div className="text-sm text-gray-600">
+        <span>{nft.creator}</span>
+      </div>
+
+      {/* Add Comment */}
+      <div className="pt-2">
+        <input 
+          type="text" 
+          placeholder="Add a comment..."
+          className="w-full text-sm text-gray-600 placeholder-gray-400 border-none outline-none"
+        />
+      </div>
+    </div>
+  </div>
+)
+
+const SuggestedFollows = () => {
+  const suggestions = [
+    { name: 'behoggspider', avatar: '🕷️' },
+    { name: 'kelsells', avatar: '🎨' },
+    { name: 'li_gabat', avatar: '🦋' }
+  ]
+
+  return (
+    <div className="bg-white rounded-2xl border border-gray-200 p-6">
+      <h3 className="font-semibold text-gray-900 mb-4">Suggested follows</h3>
+      <div className="space-y-4">
+        {suggestions.map((user, index) => (
+          <div key={index} className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white">
+                {user.avatar}
+              </div>
+              <span className="font-medium text-gray-900">{user.name}</span>
+            </div>
+            <button className="bg-black text-white px-4 py-1.5 rounded-full text-sm font-medium hover:bg-gray-800">
+              Follow
+            </button>
+          </div>
+        ))}
       </div>
     </div>
   )
