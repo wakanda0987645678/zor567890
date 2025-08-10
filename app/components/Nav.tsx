@@ -53,9 +53,9 @@ interface NavProps {
 
 export const Nav = ({ onSelectView, selectedView }: NavProps) => {
   return (
-    <div className="flex flex-col gap-8 p-6">
+    <div className="flex flex-col gap-4 md:gap-8 p-4 md:p-6 pb-16 md:pb-6">
       <div className="flex items-center gap-4">
-        <h1 className="text-7xl">Minting App</h1>
+        <h1 className="text-4xl md:text-7xl">Minting App</h1>
       </div>
 
       <Section title="Creator Client">
@@ -67,7 +67,7 @@ export const Nav = ({ onSelectView, selectedView }: NavProps) => {
         </ActionButton>
       </Section>
 
-      <Section title="Portfolio" className="mt-8">
+      <Section title="Portfolio" className="mt-4 md:mt-8">
         <ActionButton
           isSelected={selectedView === 'coins'}
           onClick={() => onSelectView('coins')}

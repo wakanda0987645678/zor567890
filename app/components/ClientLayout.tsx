@@ -23,7 +23,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
     <NavigationContext.Provider value={{ selectedView, setSelectedView }}>
       <div className="min-h-screen flex flex-col">
         <Header onSelectView={setSelectedView} selectedView={selectedView} />
-        <main className="flex-grow">{children}</main>
+        <main className="flex-grow pt-4 md:pt-32">{children}</main>
       </div>
     </NavigationContext.Provider>
   )
