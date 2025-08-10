@@ -63,27 +63,7 @@ export const Nav = ({ onSelectView, selectedView }: NavProps) => {
 
   return (
     <div className="flex flex-col gap-4 md:gap-8 p-4 md:p-6 pb-16 md:pb-6">
-      <div className="flex items-center gap-4">
-        <h1 className="text-4xl md:text-7xl">Minting App</h1>
-      </div>
-
-      <Section title="Creator Client">
-        <ActionButton
-          isSelected={selectedView === 'create'}
-          onClick={() => onSelectView('create')}
-        >
-          Create
-        </ActionButton>
-      </Section>
-
-      <Section title="Portfolio" className="mt-4 md:mt-8">
-        <ActionButton
-          isSelected={selectedView === 'coins'}
-          onClick={() => onSelectView('coins')}
-        >
-          All Coins
-        </ActionButton>
-      </Section>
+      {/* Empty nav - content removed as requested */}
     </div>
   )
 }
