@@ -39,10 +39,10 @@ export default function Home() {
     <div className="min-h-screen bg-gray-50">
       <Header onSelectView={setSelectedView} selectedView={selectedView} />
       
-      <div className="flex">
+      <div className="flex justify-center">
         {/* Main Content */}
-        <main className="flex-1 lg:ml-64 lg:mr-80 pt-20 md:pt-24">
-          <div className="max-w-2xl mx-auto">
+        <main className="flex-1 max-w-2xl pt-20 md:pt-24 px-4">
+          <div className="w-full">
             {selectedView === 'home' ? <ZoraFeed /> : renderContent()}
           </div>
         </main>

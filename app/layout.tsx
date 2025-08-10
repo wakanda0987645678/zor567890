@@ -5,6 +5,16 @@ import { Footer } from '@/app/components/Footer'
 import { Providers } from '@/app/providers'
 import { ClientLayout } from '@/app/components/ClientLayout'
 
+const poppinsRounded = localFont({
+  src: [
+    {
+      path: '../public/fonts/PoppinsRounded-Rounded.ttf',
+      weight: '400',
+    },
+  ],
+  variable: '--font-poppins-rounded',
+})
+
 const arialNarrow = localFont({
   src: [
     {
@@ -55,7 +65,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={arialNarrow.className}>
+      <body className={`${poppinsRounded.className} ${arialNarrow.variable}`}>
         <Providers>
           <ClientLayout>
             {children}
