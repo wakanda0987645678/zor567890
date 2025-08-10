@@ -4,6 +4,7 @@
 import { usePrivy } from '@privy-io/react-auth'
 import Image from 'next/image'
 import { useState } from 'react'
+import { LoadingSpinner } from './Loading'
 
 interface MobileNavProps {
   onSelectView: (view: string) => void
@@ -13,6 +14,7 @@ interface MobileNavProps {
 export const MobileNav = ({ onSelectView, selectedView }: MobileNavProps) => {
   const { authenticated, login, logout } = usePrivy()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isLoggingIn, setIsLoggingIn] = useState(false)
 
   const menuItems = [
     { id: 'profile', label: 'Profile', icon: '👤' },
@@ -22,6 +24,27 @@ export const MobileNav = ({ onSelectView, selectedView }: MobileNavProps) => {
     { id: 'buy', label: 'Buy', icon: '🛒' },
     { id: 'sell', label: 'Sell', icon: '💸' },
   ]
+
+  const handleLogin = async () => {
+    setIsLoggingIn(true)
+    try {
+      if (authenticated) {
+        await logout()
+      } else {
+        await login()
+      }
+    } catch (error) {
+      console.error('Login error:', error)
+    } finally {
+      setIsLoggingIn(false)
+      setIsMenuOpen(false)
+    }
+  }
+
+  const handleMenuItemClick = (itemId: string) => {
+    onSelectView(itemId)
+    setIsMenuOpen(false)
+  }
 
   return (
     <>
@@ -35,6 +58,7 @@ export const MobileNav = ({ onSelectView, selectedView }: MobileNavProps) => {
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+            aria-label="Toggle menu"
           >
             <div className="w-6 h-6 flex flex-col justify-center items-center">
               <span className={`bg-gray-800 block transition-all duration-300 ease-out h-0.5 w-6 rounded-sm ${
@@ -70,6 +94,7 @@ export const MobileNav = ({ onSelectView, selectedView }: MobileNavProps) => {
             <button
               onClick={() => setIsMenuOpen(false)}
               className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+              aria-label="Close menu"
             >
               ✕
             </button>
@@ -81,10 +106,7 @@ export const MobileNav = ({ onSelectView, selectedView }: MobileNavProps) => {
               {menuItems.map((item) => (
                 <button
                   key={item.id}
-                  onClick={() => {
-                    onSelectView(item.id)
-                    setIsMenuOpen(false)
-                  }}
+                  onClick={() => handleMenuItemClick(item.id)}
                   className={`w-full flex items-center gap-4 px-4 py-4 rounded-xl transition-colors text-left ${
                     selectedView === item.id
                       ? 'bg-black text-white'
@@ -101,16 +123,25 @@ export const MobileNav = ({ onSelectView, selectedView }: MobileNavProps) => {
           {/* Login Button */}
           <div className="border-t border-gray-200 p-4">
             <button
-              onClick={() => {
-                !authenticated ? login() : logout()
-                setIsMenuOpen(false)
-              }}
-              className="w-full flex items-center gap-4 px-4 py-4 rounded-xl border-2 border-black transition-colors hover:bg-gray-100"
+              onClick={handleLogin}
+              disabled={isLoggingIn}
+              className="w-full flex items-center gap-4 px-4 py-4 rounded-xl border-2 border-black transition-colors hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <span className="text-2xl">👤</span>
-              <span className="text-lg font-medium">
-                {authenticated ? 'Logout' : 'Login'}
-              </span>
+              {isLoggingIn ? (
+                <>
+                  <LoadingSpinner size="sm" />
+                  <span className="text-lg font-medium">
+                    {authenticated ? 'Logging out...' : 'Logging in...'}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className="text-2xl">👤</span>
+                  <span className="text-lg font-medium">
+                    {authenticated ? 'Logout' : 'Login'}
+                  </span>
+                </>
+              )}
             </button>
           </div>
         </div>
@@ -122,7 +153,7 @@ export const MobileNav = ({ onSelectView, selectedView }: MobileNavProps) => {
           {menuItems.slice(0, 5).map((item) => (
             <button
               key={item.id}
-              onClick={() => onSelectView(item.id)}
+              onClick={() => handleMenuItemClick(item.id)}
               className={`flex flex-col items-center py-2 px-3 rounded-lg transition-colors ${
                 selectedView === item.id
                   ? 'text-black'

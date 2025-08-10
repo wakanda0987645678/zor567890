@@ -1,10 +1,11 @@
-'use client'
 
 import { usePrivy } from '@privy-io/react-auth'
-import { waitForTransactionReceipt, writeContract } from '@wagmi/core'
-import { createCollectorClient } from '@zoralabs/protocol-sdk'
 import { useState } from 'react'
 import { useAccount, useChainId, useConfig, usePublicClient } from 'wagmi'
+import { createCollectorClient } from '@zoralabs/protocol-sdk'
+import { waitForTransactionReceipt, writeContract } from '@wagmi/core'
+import { LoadingSpinner } from './Loading'
+import { useToastContext } from './ClientLayout'
 
 function SuccessView({ explorerLink }: { explorerLink: string }) {
   return (
@@ -30,6 +31,7 @@ export function Buy() {
   const publicClient = usePublicClient()
   const { address } = useAccount()
   const config = useConfig()
+  const { showSuccess, showError } = useToastContext()
 
   const handleBuy = async () => {
     if (!publicClient || !address) return
@@ -42,11 +44,12 @@ export function Buy() {
         publicClient,
       })
 
-      const { parameters } = await collectorClient.buy1155OnSecondary({
-        contract: '0x856e194fe4e57FA9762Ac5D90cffdDa962f9F6d2',
-        tokenId: BigInt(1),
-        quantity: BigInt(1),
-        account: address,
+      const { parameters } = await collectorClient.mint({
+        tokenContract: '0x102FA18B93DA2565F3651cfCA14A5CABFCd63081',
+        mintType: '1155',
+        tokenId: BigInt(2),
+        quantityToMint: 1,
+        minterAccount: address,
       })
 
       const hash = await writeContract(config, parameters)
@@ -58,8 +61,10 @@ export function Buy() {
 
       const explorerLink = `https://sepolia.basescan.org/tx/${receipt.transactionHash}`
       setSuccess({ explorerLink })
+      showSuccess('Successfully purchased "Locked in bunny"!')
     } catch (error) {
       console.error('Error buying:', error)
+      showError('Failed to purchase NFT. Please try again.')
     } finally {
       setIsSubmitting(false)
     }
@@ -82,8 +87,9 @@ export function Buy() {
           onClick={authenticated ? handleBuy : login}
           type={authenticated ? 'button' : 'button'}
           disabled={isSubmitting}
-          className="w-full bg-black text-white py-3  hover:bg-gray-800 disabled:bg-gray-400 disabled:cursor-not-allowed"
+          className="w-full bg-black text-white py-3 hover:bg-gray-800 disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center justify-center gap-2"
         >
+          {isSubmitting && <LoadingSpinner size="sm" className="border-t-white" />}
           {isSubmitting ? 'Buying...' : !authenticated ? 'Login' : 'Buy on Secondary'}
         </button>
       </div>

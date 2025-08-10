@@ -5,6 +5,8 @@ import { waitForTransactionReceipt, writeContract } from '@wagmi/core'
 import { createCollectorClient } from '@zoralabs/protocol-sdk'
 import { useState } from 'react'
 import { useAccount, useChainId, useConfig, usePublicClient } from 'wagmi'
+import { LoadingSpinner } from './Loading'
+import { useToastContext } from './ClientLayout'
 
 function SuccessView({ explorerLink }: { explorerLink: string }) {
   return (
@@ -30,6 +32,7 @@ export function Mint() {
   const publicClient = usePublicClient()
   const { address } = useAccount()
   const config = useConfig()
+  const { addToast } = useToastContext()
 
   const handleMint = async () => {
     if (!publicClient || !address) return
@@ -51,6 +54,7 @@ export function Mint() {
       })
 
       const hash = await writeContract(config, parameters)
+      addToast({ message: 'Minting...', type: 'info' })
 
       // Wait for transaction receipt
       const receipt = await waitForTransactionReceipt(config, {
@@ -59,8 +63,10 @@ export function Mint() {
 
       const explorerLink = `https://sepolia.basescan.org/tx/${receipt.transactionHash}`
       setSuccess({ explorerLink })
+      addToast({ message: 'Successfully minted!', type: 'success' })
     } catch (error) {
       console.error('Error minting:', error)
+      addToast({ message: 'Failed to mint.', type: 'error' })
     } finally {
       setIsSubmitting(false)
     }
@@ -83,9 +89,9 @@ export function Mint() {
           onClick={authenticated ? handleMint : login}
           type={authenticated ? 'button' : 'button'}
           disabled={isSubmitting}
-          className="w-full bg-black text-white py-3 hover:bg-gray-800 disabled:bg-gray-400 disabled:cursor-not-allowed"
+          className="w-full bg-black text-white py-3 hover:bg-gray-800 disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center justify-center"
         >
-          {isSubmitting ? 'Minting...' : !authenticated ? 'Login' : 'Mint'}
+          {isSubmitting ? <LoadingSpinner /> : !authenticated ? 'Login' : 'Mint'}
         </button>
       </div>
     </div>
