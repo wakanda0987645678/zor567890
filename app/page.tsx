@@ -6,7 +6,7 @@ import { Create } from '@/app/components/Create'
 import { Mint } from '@/app/components/Mint'
 import { Nav } from '@/app/components/Nav'
 import { Sell } from '@/app/components/Sell'
-import { useNavigation } from './layout'
+import { useNavigation } from './components/ClientLayout'
 
 export default function Home() {
   const { selectedView, setSelectedView } = useNavigation()
