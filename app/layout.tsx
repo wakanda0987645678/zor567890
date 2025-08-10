@@ -9,10 +9,27 @@ const poppinsRounded = localFont({
   src: [
     {
       path: '../public/fonts/PoppinsRounded-Rounded.ttf',
+      weight: '300',
+    },
+    {
+      path: '../public/fonts/PoppinsRounded-Rounded.ttf',
       weight: '400',
+    },
+    {
+      path: '../public/fonts/PoppinsRounded-Rounded.ttf',
+      weight: '500',
+    },
+    {
+      path: '../public/fonts/PoppinsRounded-Rounded.ttf',
+      weight: '600',
+    },
+    {
+      path: '../public/fonts/PoppinsRounded-Rounded.ttf',
+      weight: '700',
     },
   ],
   variable: '--font-poppins-rounded',
+  display: 'swap',
 })
 
 const arialNarrow = localFont({
@@ -65,7 +82,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${poppinsRounded.className} ${arialNarrow.variable}`}>
+      <body className={`${poppinsRounded.className} ${poppinsRounded.variable} ${arialNarrow.variable}`}>
         <Providers>
           <ClientLayout>
             {children}

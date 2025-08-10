@@ -35,34 +35,34 @@ export function Profile() {
 
   useEffect(() => {
     if (authenticated && address) {
-      // Simulate loading user data
+      // Load real user data from localStorage
       setTimeout(() => {
+        const createdCoins = typeof window !== 'undefined' ? JSON.parse(localStorage.getItem('createdCoins') || '[]') : []
+        const feedPosts = typeof window !== 'undefined' ? JSON.parse(localStorage.getItem('feedPosts') || '[]') : []
+        
+        // Calculate real stats based on user's actual data
+        const userCoinsCreated = createdCoins.length
+        const totalValue = (userCoinsCreated * 0.05).toFixed(2) // Simple calculation for demo
+        const transactions = feedPosts.filter(post => post.isUserCreated).length
+        
         setStats({
-          coinsCreated: 3,
-          totalValue: '2.45',
-          transactions: 12,
-          joinedDate: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toLocaleDateString()
+          coinsCreated: userCoinsCreated,
+          totalValue: totalValue,
+          transactions: transactions,
+          joinedDate: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toLocaleDateString() // 7 days ago for demo
         })
         
-        setCreatedCoins([
-          {
-            id: '1',
-            name: 'My First Token',
-            symbol: 'MFT',
-            createdAt: '2024-01-15',
-            totalSupply: '1000',
-            currentPrice: '0.05'
-          },
-          {
-            id: '2',
-            name: 'Creative NFT',
-            symbol: 'CNFT',
-            createdAt: '2024-01-10',
-            totalSupply: '500',
-            currentPrice: '0.12'
-          }
-        ])
+        // Convert created coins to the expected format
+        const formattedCoins = createdCoins.map((coin: any) => ({
+          id: coin.id,
+          name: coin.name,
+          symbol: coin.name.substring(0, 4).toUpperCase(), // Generate symbol from name
+          createdAt: new Date().toLocaleDateString(), // Use current date since we don't store creation date
+          totalSupply: '100', // Default supply for demo
+          currentPrice: '0.01'
+        }))
         
+        setCreatedCoins(formattedCoins)
         setLoading(false)
       }, 1000)
     }
@@ -188,28 +188,7 @@ export function Profile() {
         </div>
       </div>
 
-      {/* Quick Actions */}
-      <div className="bg-white rounded-lg border border-gray-200 p-6">
-        <h2 className="text-xl font-semibold text-gray-900 mb-4">Quick Actions</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <button className="p-4 text-left border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
-            <span className="text-2xl block mb-2">✨</span>
-            <span className="font-medium">Create New Coin</span>
-          </button>
-          <button className="p-4 text-left border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
-            <span className="text-2xl block mb-2">🛒</span>
-            <span className="font-medium">Browse Marketplace</span>
-          </button>
-          <button className="p-4 text-left border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
-            <span className="text-2xl block mb-2">📊</span>
-            <span className="font-medium">View Analytics</span>
-          </button>
-          <button className="p-4 text-left border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
-            <span className="text-2xl block mb-2">⚙️</span>
-            <span className="font-medium">Account Settings</span>
-          </button>
-        </div>
-      </div>
+      
     </div>
   )
 }
