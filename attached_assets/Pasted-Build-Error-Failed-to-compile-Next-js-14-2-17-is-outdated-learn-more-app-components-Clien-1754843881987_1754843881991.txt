@@ -1,0 +1,326 @@
+Build Error
+Failed to compile
+
+Next.js (14.2.17) is outdated (learn more)
+./app/components/ClientLayout.tsx
+Error: 
+  × the name `useState` is defined multiple times
+    ╭─[/home/runner/workspace/app/components/ClientLayout.tsx:1:1]
+  1 │ 
+  2 │ 'use client'
+  3 │ 
+  4 │ import { useState, createContext, useContext } from 'react'
+    ·          ────┬───
+    ·              ╰── previous definition of `useState` here
+  5 │ import { Header } from '@/app/components/Header'
+  6 │ 
+  7 │ interface NavigationContextType {
+  8 │   selectedView: string
+  9 │   setSelectedView: (view: string) => void
+ 10 │ }
+ 11 │ 
+ 12 │ const NavigationContext = createContext<NavigationContextType>({
+ 13 │   selectedView: '',
+ 14 │   setSelectedView: () => {},
+ 15 │ })
+ 16 │ 
+ 17 │ export const useNavigation = () => useContext(NavigationContext)
+ 18 │ 
+ 19 │ export function ClientLayout({ children }: { children: React.ReactNode }) {
+ 20 │   const [selectedView, setSelectedView] = useState<string>('')
+ 21 │ 
+ 22 │   return (
+ 23 │     <NavigationContext.Provider value={{ selectedView, setSelectedView }}>
+ 24 │       <div className="min-h-screen flex flex-col">
+ 25 │         <Header onSelectView={setSelectedView} selectedView={selectedView} />
+ 26 │         <main className="flex-grow">{children}</main>
+ 27 │       </div>
+ 28 │     </NavigationContext.Provider>
+ 29 │   )
+ 30 │ }
+ 31 │ 'use client'
+ 32 │ 
+ 33 │ import { useState, createContext, useContext } from 'react'
+    ·          ────┬───
+    ·              ╰── `useState` redefined here
+ 34 │ import { Header } from '@/app/components/Header'
+ 35 │ 
+ 36 │ interface NavigationContextType {
+    ╰────
+
+  × the name `createContext` is defined multiple times
+    ╭─[/home/runner/workspace/app/components/ClientLayout.tsx:1:1]
+  1 │ 
+  2 │ 'use client'
+  3 │ 
+  4 │ import { useState, createContext, useContext } from 'react'
+    ·                    ──────┬──────
+    ·                          ╰── previous definition of `createContext` here
+  5 │ import { Header } from '@/app/components/Header'
+  6 │ 
+  7 │ interface NavigationContextType {
+  8 │   selectedView: string
+  9 │   setSelectedView: (view: string) => void
+ 10 │ }
+ 11 │ 
+ 12 │ const NavigationContext = createContext<NavigationContextType>({
+ 13 │   selectedView: '',
+ 14 │   setSelectedView: () => {},
+ 15 │ })
+ 16 │ 
+ 17 │ export const useNavigation = () => useContext(NavigationContext)
+ 18 │ 
+ 19 │ export function ClientLayout({ children }: { children: React.ReactNode }) {
+ 20 │   const [selectedView, setSelectedView] = useState<string>('')
+ 21 │ 
+ 22 │   return (
+ 23 │     <NavigationContext.Provider value={{ selectedView, setSelectedView }}>
+ 24 │       <div className="min-h-screen flex flex-col">
+ 25 │         <Header onSelectView={setSelectedView} selectedView={selectedView} />
+ 26 │         <main className="flex-grow">{children}</main>
+ 27 │       </div>
+ 28 │     </NavigationContext.Provider>
+ 29 │   )
+ 30 │ }
+ 31 │ 'use client'
+ 32 │ 
+ 33 │ import { useState, createContext, useContext } from 'react'
+    ·                    ──────┬──────
+    ·                          ╰── `createContext` redefined here
+ 34 │ import { Header } from '@/app/components/Header'
+ 35 │ 
+ 36 │ interface NavigationContextType {
+    ╰────
+
+  × the name `useContext` is defined multiple times
+    ╭─[/home/runner/workspace/app/components/ClientLayout.tsx:1:1]
+  1 │ 
+  2 │ 'use client'
+  3 │ 
+  4 │ import { useState, createContext, useContext } from 'react'
+    ·                                   ─────┬────
+    ·                                        ╰── previous definition of `useContext` here
+  5 │ import { Header } from '@/app/components/Header'
+  6 │ 
+  7 │ interface NavigationContextType {
+  8 │   selectedView: string
+  9 │   setSelectedView: (view: string) => void
+ 10 │ }
+ 11 │ 
+ 12 │ const NavigationContext = createContext<NavigationContextType>({
+ 13 │   selectedView: '',
+ 14 │   setSelectedView: () => {},
+ 15 │ })
+ 16 │ 
+ 17 │ export const useNavigation = () => useContext(NavigationContext)
+ 18 │ 
+ 19 │ export function ClientLayout({ children }: { children: React.ReactNode }) {
+ 20 │   const [selectedView, setSelectedView] = useState<string>('')
+ 21 │ 
+ 22 │   return (
+ 23 │     <NavigationContext.Provider value={{ selectedView, setSelectedView }}>
+ 24 │       <div className="min-h-screen flex flex-col">
+ 25 │         <Header onSelectView={setSelectedView} selectedView={selectedView} />
+ 26 │         <main className="flex-grow">{children}</main>
+ 27 │       </div>
+ 28 │     </NavigationContext.Provider>
+ 29 │   )
+ 30 │ }
+ 31 │ 'use client'
+ 32 │ 
+ 33 │ import { useState, createContext, useContext } from 'react'
+    ·                                   ─────┬────
+    ·                                        ╰── `useContext` redefined here
+ 34 │ import { Header } from '@/app/components/Header'
+ 35 │ 
+ 36 │ interface NavigationContextType {
+    ╰────
+
+  × the name `Header` is defined multiple times
+    ╭─[/home/runner/workspace/app/components/ClientLayout.tsx:2:1]
+  2 │ 'use client'
+  3 │ 
+  4 │ import { useState, createContext, useContext } from 'react'
+  5 │ import { Header } from '@/app/components/Header'
+    ·          ───┬──
+    ·             ╰── previous definition of `Header` here
+  6 │ 
+  7 │ interface NavigationContextType {
+  8 │   selectedView: string
+  9 │   setSelectedView: (view: string) => void
+ 10 │ }
+ 11 │ 
+ 12 │ const NavigationContext = createContext<NavigationContextType>({
+ 13 │   selectedView: '',
+ 14 │   setSelectedView: () => {},
+ 15 │ })
+ 16 │ 
+ 17 │ export const useNavigation = () => useContext(NavigationContext)
+ 18 │ 
+ 19 │ export function ClientLayout({ children }: { children: React.ReactNode }) {
+ 20 │   const [selectedView, setSelectedView] = useState<string>('')
+ 21 │ 
+ 22 │   return (
+ 23 │     <NavigationContext.Provider value={{ selectedView, setSelectedView }}>
+ 24 │       <div className="min-h-screen flex flex-col">
+ 25 │         <Header onSelectView={setSelectedView} selectedView={selectedView} />
+ 26 │         <main className="flex-grow">{children}</main>
+ 27 │       </div>
+ 28 │     </NavigationContext.Provider>
+ 29 │   )
+ 30 │ }
+ 31 │ 'use client'
+ 32 │ 
+ 33 │ import { useState, createContext, useContext } from 'react'
+ 34 │ import { Header } from '@/app/components/Header'
+    ·          ───┬──
+    ·             ╰── `Header` redefined here
+ 35 │ 
+ 36 │ interface NavigationContextType {
+ 37 │   selectedView: string
+    ╰────
+
+  × the name `NavigationContext` is defined multiple times
+    ╭─[/home/runner/workspace/app/components/ClientLayout.tsx:9:1]
+  9 │   setSelectedView: (view: string) => void
+ 10 │ }
+ 11 │ 
+ 12 │ const NavigationContext = createContext<NavigationContextType>({
+    ·       ────────┬────────
+    ·               ╰── previous definition of `NavigationContext` here
+ 13 │   selectedView: '',
+ 14 │   setSelectedView: () => {},
+ 15 │ })
+ 16 │ 
+ 17 │ export const useNavigation = () => useContext(NavigationContext)
+ 18 │ 
+ 19 │ export function ClientLayout({ children }: { children: React.ReactNode }) {
+ 20 │   const [selectedView, setSelectedView] = useState<string>('')
+ 21 │ 
+ 22 │   return (
+ 23 │     <NavigationContext.Provider value={{ selectedView, setSelectedView }}>
+ 24 │       <div className="min-h-screen flex flex-col">
+ 25 │         <Header onSelectView={setSelectedView} selectedView={selectedView} />
+ 26 │         <main className="flex-grow">{children}</main>
+ 27 │       </div>
+ 28 │     </NavigationContext.Provider>
+ 29 │   )
+ 30 │ }
+ 31 │ 'use client'
+ 32 │ 
+ 33 │ import { useState, createContext, useContext } from 'react'
+ 34 │ import { Header } from '@/app/components/Header'
+ 35 │ 
+ 36 │ interface NavigationContextType {
+ 37 │   selectedView: string
+ 38 │   setSelectedView: (view: string) => void
+ 39 │ }
+ 40 │ 
+ 41 │ const NavigationContext = createContext<NavigationContextType>({
+    ·       ────────┬────────
+    ·               ╰── `NavigationContext` redefined here
+ 42 │   selectedView: '',
+ 43 │   setSelectedView: () => {},
+ 44 │ })
+    ╰────
+
+  × the name `useNavigation` is defined multiple times
+    ╭─[/home/runner/workspace/app/components/ClientLayout.tsx:14:1]
+ 14 │   setSelectedView: () => {},
+ 15 │ })
+ 16 │ 
+ 17 │ export const useNavigation = () => useContext(NavigationContext)
+    ·              ──────┬──────
+    ·                    ╰── previous definition of `useNavigation` here
+ 18 │ 
+ 19 │ export function ClientLayout({ children }: { children: React.ReactNode }) {
+ 20 │   const [selectedView, setSelectedView] = useState<string>('')
+ 21 │ 
+ 22 │   return (
+ 23 │     <NavigationContext.Provider value={{ selectedView, setSelectedView }}>
+ 24 │       <div className="min-h-screen flex flex-col">
+ 25 │         <Header onSelectView={setSelectedView} selectedView={selectedView} />
+ 26 │         <main className="flex-grow">{children}</main>
+ 27 │       </div>
+ 28 │     </NavigationContext.Provider>
+ 29 │   )
+ 30 │ }
+ 31 │ 'use client'
+ 32 │ 
+ 33 │ import { useState, createContext, useContext } from 'react'
+ 34 │ import { Header } from '@/app/components/Header'
+ 35 │ 
+ 36 │ interface NavigationContextType {
+ 37 │   selectedView: string
+ 38 │   setSelectedView: (view: string) => void
+ 39 │ }
+ 40 │ 
+ 41 │ const NavigationContext = createContext<NavigationContextType>({
+ 42 │   selectedView: '',
+ 43 │   setSelectedView: () => {},
+ 44 │ })
+ 45 │ 
+ 46 │ export const useNavigation = () => useContext(NavigationContext)
+    ·              ──────┬──────
+    ·                    ╰── `useNavigation` redefined here
+ 47 │ 
+ 48 │ export function ClientLayout({ children }: { children: React.ReactNode }) {
+ 49 │   const [selectedView, setSelectedView] = useState<string>('')
+    ╰────
+
+  × the name `ClientLayout` is defined multiple times
+    ╭─[/home/runner/workspace/app/components/ClientLayout.tsx:16:1]
+ 16 │ 
+ 17 │ export const useNavigation = () => useContext(NavigationContext)
+ 18 │ 
+ 19 │ export function ClientLayout({ children }: { children: React.ReactNode }) {
+    ·                 ──────┬─────
+    ·                       ╰── previous definition of `ClientLayout` here
+ 20 │   const [selectedView, setSelectedView] = useState<string>('')
+ 21 │ 
+ 22 │   return (
+ 23 │     <NavigationContext.Provider value={{ selectedView, setSelectedView }}>
+ 24 │       <div className="min-h-screen flex flex-col">
+ 25 │         <Header onSelectView={setSelectedView} selectedView={selectedView} />
+ 26 │         <main className="flex-grow">{children}</main>
+ 27 │       </div>
+ 28 │     </NavigationContext.Provider>
+ 29 │   )
+ 30 │ }
+ 31 │ 'use client'
+ 32 │ 
+ 33 │ import { useState, createContext, useContext } from 'react'
+ 34 │ import { Header } from '@/app/components/Header'
+ 35 │ 
+ 36 │ interface NavigationContextType {
+ 37 │   selectedView: string
+ 38 │   setSelectedView: (view: string) => void
+ 39 │ }
+ 40 │ 
+ 41 │ const NavigationContext = createContext<NavigationContextType>({
+ 42 │   selectedView: '',
+ 43 │   setSelectedView: () => {},
+ 44 │ })
+ 45 │ 
+ 46 │ export const useNavigation = () => useContext(NavigationContext)
+ 47 │ 
+ 48 │ export function ClientLayout({ children }: { children: React.ReactNode }) {
+    ·                 ──────┬─────
+    ·                       ╰── `ClientLayout` redefined here
+ 49 │   const [selectedView, setSelectedView] = useState<string>('')
+ 50 │ 
+ 51 │   return (
+    ╰────
+
+  × The "use client" directive must be placed before other expressions. Move it to the top of the file to resolve this issue.
+    ╭─[/home/runner/workspace/app/components/ClientLayout.tsx:28:1]
+ 28 │     </NavigationContext.Provider>
+ 29 │   )
+ 30 │ }
+ 31 │ 'use client'
+    · ────────────
+ 32 │ 
+ 33 │ import { useState, createContext, useContext } from 'react'
+ 34 │ import { Header } from '@/app/components/Header'
+    ╰────
+This error occurred during the build process and can only be dismissed by fixing the error.
