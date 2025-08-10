@@ -19,20 +19,20 @@ const poppinsRounded = localFont({
 const arialNarrow = localFont({
   src: [
     {
-      path: './fonts/arialnarrow.ttf',
+      path: '../public/fonts/arialnarrow.ttf',
       weight: '400',
     },
     {
-      path: './fonts/arialnarrow_bold.ttf',
+      path: '../public/fonts/arialnarrow_bold.ttf',
       weight: '700',
     },
     {
-      path: './fonts/arialnarrow_bolditalic.ttf',
+      path: '../public/fonts/arialnarrow_bolditalic.ttf',
       weight: '700',
       style: 'italic',
     },
     {
-      path: './fonts/arialnarrow_italic.ttf',
+      path: '../public/fonts/arialnarrow_italic.ttf',
       weight: '400',
       style: 'italic',
     },
