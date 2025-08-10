@@ -8,7 +8,7 @@ import { ClientLayout } from '@/app/components/ClientLayout'
 const poppinsRounded = localFont({
   src: [
     {
-      path: './fonts/PoppinsRounded-Rounded.ttf',
+      path: '../public/fonts/PoppinsRounded-Rounded.ttf',
       weight: '400',
     },
   ],
