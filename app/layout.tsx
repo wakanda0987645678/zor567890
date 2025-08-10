@@ -8,24 +8,8 @@ import { ClientLayout } from '@/app/components/ClientLayout'
 const poppinsRounded = localFont({
   src: [
     {
-      path: '../public/fonts/PoppinsRounded-Rounded.ttf',
-      weight: '300',
-    },
-    {
-      path: '../public/fonts/PoppinsRounded-Rounded.ttf',
+      path: './fonts/PoppinsRounded-Rounded.ttf',
       weight: '400',
-    },
-    {
-      path: '../public/fonts/PoppinsRounded-Rounded.ttf',
-      weight: '500',
-    },
-    {
-      path: '../public/fonts/PoppinsRounded-Rounded.ttf',
-      weight: '600',
-    },
-    {
-      path: '../public/fonts/PoppinsRounded-Rounded.ttf',
-      weight: '700',
     },
   ],
   variable: '--font-poppins-rounded',
@@ -35,20 +19,20 @@ const poppinsRounded = localFont({
 const arialNarrow = localFont({
   src: [
     {
-      path: '../public/fonts/arialnarrow.ttf',
+      path: './fonts/arialnarrow.ttf',
       weight: '400',
     },
     {
-      path: '../public/fonts/arialnarrow_bold.ttf',
+      path: './fonts/arialnarrow_bold.ttf',
       weight: '700',
     },
     {
-      path: '../public/fonts/arialnarrow_bolditalic.ttf',
+      path: './fonts/arialnarrow_bolditalic.ttf',
       weight: '700',
       style: 'italic',
     },
     {
-      path: '../public/fonts/arialnarrow_italic.ttf',
+      path: './fonts/arialnarrow_italic.ttf',
       weight: '400',
       style: 'italic',
     },
