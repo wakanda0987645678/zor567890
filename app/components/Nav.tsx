@@ -52,6 +52,15 @@ interface NavProps {
 }
 
 export const Nav = ({ onSelectView, selectedView }: NavProps) => {
+  const menuItems = [
+    { id: 'profile', label: 'Profile', icon: '👤', description: 'View your dashboard and stats' },
+    { id: 'create', label: 'Create', icon: '✨', description: 'Create new tokens' },
+    { id: 'coins', label: 'All Coins', icon: '💰', description: 'Browse all available coins' },
+    { id: 'mint', label: 'Mint', icon: '🎯', description: 'Mint tokens from collections' },
+    { id: 'buy', label: 'Buy', icon: '🛒', description: 'Purchase tokens from secondary market' },
+    { id: 'sell', label: 'Sell', icon: '💸', description: 'List your tokens for sale' },
+  ]
+
   return (
     <div className="flex flex-col gap-4 md:gap-8 p-4 md:p-6 pb-16 md:pb-6">
       <div className="flex items-center gap-4">

@@ -5,6 +5,7 @@ import { Coins } from '@/app/components/Coins'
 import { Create } from '@/app/components/Create'
 import { Mint } from '@/app/components/Mint'
 import { Nav } from '@/app/components/Nav'
+import { Profile } from '@/app/components/Profile'
 import { Sell } from '@/app/components/Sell'
 import { useNavigation } from './components/ClientLayout'
 
@@ -13,6 +14,8 @@ export default function Home() {
 
   const renderContent = () => {
     switch (selectedView) {
+      case 'profile':
+        return <Profile />
       case 'create':
         return <Create />
       case 'mint':
@@ -24,7 +27,7 @@ export default function Home() {
       case 'coins':
         return <Coins />
       default:
-        return null
+        return <Profile />
     }
   }
 

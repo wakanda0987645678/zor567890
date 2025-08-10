@@ -15,6 +15,7 @@ export const Sidebar = ({ onSelectView, selectedView }: SidebarProps) => {
   const [isExpanded, setIsExpanded] = useState(true)
 
   const menuItems = [
+    { id: 'profile', label: 'Profile', icon: '👤' },
     { id: 'create', label: 'Create', icon: '✨' },
     { id: 'coins', label: 'All Coins', icon: '💰' },
     { id: 'mint', label: 'Mint', icon: '🎯' },
